@@ -1,0 +1,222 @@
+{
+  "version": 1,
+  "ports": {
+    "jam-standalone": 19850,
+    "jam": 19851,
+    "show": 19852
+  },
+  "origins": [
+    {
+      "origin": "https://wormhole.kp1.dev",
+      "allowed": true
+    },
+    {
+      "origin": "https://kernel-panic1.github.io",
+      "allowed": true
+    },
+    {
+      "origin": "https://dreamwalkers.kp1.dev",
+      "allowed": true
+    },
+    {
+      "origin": "http://localhost:8760",
+      "allowed": true
+    },
+    {
+      "origin": "https://localhost:8791",
+      "allowed": true
+    },
+    {
+      "origin": "http://127.0.0.1:5173",
+      "allowed": true
+    },
+    {
+      "origin": "http://[::1]:8760",
+      "allowed": true
+    },
+    {
+      "origin": "https://192.168.1.20:8760",
+      "allowed": true
+    },
+    {
+      "origin": "https://10.0.0.5:8791",
+      "allowed": true
+    },
+    {
+      "origin": "https://172.20.3.4:8760",
+      "allowed": true
+    },
+    {
+      "origin": "http://192.168.1.20:8760",
+      "allowed": false
+    },
+    {
+      "origin": "https://192.168.1.20:443",
+      "allowed": false
+    },
+    {
+      "origin": "https://8.8.8.8:8760",
+      "allowed": false
+    },
+    {
+      "origin": "https://172.32.0.1:8760",
+      "allowed": false
+    },
+    {
+      "origin": "https://wormhole.kp1.dev.evil.com",
+      "allowed": false
+    },
+    {
+      "origin": "https://evil.com",
+      "allowed": false
+    },
+    {
+      "origin": "null",
+      "allowed": false
+    },
+    {
+      "origin": "",
+      "allowed": false
+    },
+    {
+      "origin": "file://",
+      "allowed": false
+    },
+    {
+      "origin": "https://wormhole.kp1.dev/",
+      "allowed": false
+    },
+    {
+      "origin": "https://kernel-panic1.github.io:443",
+      "allowed": false
+    },
+    {
+      "origin": "chrome-extension://abcdef",
+      "allowed": false
+    }
+  ],
+  "gives": [
+    {
+      "give": {
+        "type": "give",
+        "relay": "https://wormhole-relay.kp1-wormhole.workers.dev",
+        "room": "piotr",
+        "code": "7KQ2-M9XD-F4TAH"
+      },
+      "relay": "wss://wormhole-relay.kp1-wormhole.workers.dev",
+      "room": "piotr",
+      "code": "7KQ2-M9XD-F4TAH"
+    },
+    {
+      "give": {
+        "type": "give",
+        "relay": "https://wormhole-relay.kp1-wormhole.workers.dev",
+        "room": "piotr"
+      },
+      "relay": "wss://wormhole-relay.kp1-wormhole.workers.dev",
+      "room": "piotr",
+      "code": ""
+    },
+    {
+      "give": {
+        "type": "give",
+        "relay": "wss://wormhole-relay.kp1-wormhole.workers.dev",
+        "room": "piotr-1_b",
+        "code": "7kq2 m9xd f4tah"
+      },
+      "relay": "wss://wormhole-relay.kp1-wormhole.workers.dev",
+      "room": "piotr-1_b",
+      "code": "7KQ2-M9XD-F4TAH"
+    },
+    {
+      "give": {
+        "type": "give",
+        "relay": "ws://localhost:8787",
+        "room": "game-x",
+        "code": ""
+      },
+      "relay": "ws://localhost:8787",
+      "room": "game-x",
+      "code": ""
+    },
+    {
+      "give": {
+        "type": "give",
+        "relay": "ws://192.168.1.20:8787",
+        "room": "piotr"
+      },
+      "error": true
+    },
+    {
+      "give": {
+        "type": "give",
+        "relay": "ftp://x",
+        "room": "piotr"
+      },
+      "error": true
+    },
+    {
+      "give": {
+        "type": "give",
+        "relay": "",
+        "room": "piotr"
+      },
+      "error": true
+    },
+    {
+      "give": {
+        "type": "give",
+        "relay": "https://wormhole-relay.kp1-wormhole.workers.dev",
+        "room": "has space"
+      },
+      "error": true
+    },
+    {
+      "give": {
+        "type": "give",
+        "relay": "https://wormhole-relay.kp1-wormhole.workers.dev",
+        "room": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      },
+      "error": true
+    },
+    {
+      "give": {
+        "type": "give",
+        "relay": "https://wormhole-relay.kp1-wormhole.workers.dev",
+        "room": "piotr",
+        "code": "7KQ2-M9XD-F4TAZ"
+      },
+      "error": true
+    },
+    {
+      "give": {
+        "type": "give",
+        "relay": "https://wormhole-relay.kp1-wormhole.workers.dev",
+        "room": 5
+      },
+      "error": true
+    },
+    {
+      "give": {
+        "type": "take",
+        "relay": "https://wormhole-relay.kp1-wormhole.workers.dev",
+        "room": "piotr"
+      },
+      "error": true
+    }
+  ],
+  "accepts": [
+    {
+      "key": "dGhlIHNhbXBsZSBub25jZQ==",
+      "accept": "s3pPLMBiTxaQ9kYGzzhZRbK+xOo="
+    },
+    {
+      "key": "AQIDBAUGBwgJCgsMDQ4PEA==",
+      "accept": "C/0nmHhBztSRGR1CwL6Tf4ZjwpY="
+    },
+    {
+      "key": "x3JJHMbDL1EzLkh9GBhXDw==",
+      "accept": "HSmrc0sMlYUkAGmm5OPpG2HaGWk="
+    }
+  ]
+}

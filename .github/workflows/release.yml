@@ -1,0 +1,59 @@
+# Builds Wormhole Jam for Windows - the VST3 and the standalone - from the
+# tag it was pushed for, runs every test, and publishes both as a release of
+# that tag, beside the exact source (GPLv3 section 6's offer, which AGPLv3
+# carries). The tag is pushed by Wormhole's sync when a release is asked for
+# there (Actions > Wormhole Jam mirror > Run workflow, release ticked); it is
+# `v` and the version in CMakeLists.txt's project(). This repository is
+# public, so the Windows runner costs nothing; about 25 minutes a run.
+# Kept in Wormhole's plugin/mirror/ and copied by its sync: change it there.
+
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure
+        run: cmake -S . -B build
+
+      - name: Build
+        run: cmake --build build --config Release --parallel
+
+      - name: Test
+        run: ctest --test-dir build -C Release --output-on-failure
+
+      - name: Pack
+        shell: pwsh
+        run: |
+          $tag = "${{ github.ref_name }}"
+          $out = "WormholeJam-$tag-windows"
+          New-Item -ItemType Directory $out | Out-Null
+          Copy-Item -Recurse "build/WormholeJam_artefacts/Release/VST3/*" $out
+          Copy-Item -Recurse "build/WormholeJam_artefacts/Release/Standalone/*" $out
+          Copy-Item LICENSE.md, README.md $out
+          Copy-Item jam/NOTICE.md "$out/NOTICE.md"
+          Copy-Item common/LICENSE "$out/LICENSE-common.txt"
+          "Wormhole Jam $tag. Its complete source is at https://github.com/${{ github.repository }}/tree/$tag" | Set-Content "$out/SOURCE.txt"
+          Compress-Archive -Path "$out/*" -DestinationPath "$out.zip"
+
+      - name: Publish
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = "${{ github.ref_name }}"
+          gh release create $tag "WormholeJam-$tag-windows.zip" --title "Wormhole Jam $tag" --notes "Wormhole Jam for Windows: the VST3 (copy Wormhole Jam.vst3 into C:\Program Files\Common Files\VST3) and the standalone app. Built from the source at this tag; AGPLv3 (common/ MIT)."

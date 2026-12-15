@@ -1,0 +1,218 @@
+{
+ "hostedRelay": "https://wormhole-relay.kp1-wormhole.workers.dev",
+ "hostedOrigins": [
+  "https://wormhole.kp1.dev",
+  "https://kernel-panic1.github.io",
+  "https://dreamwalkers.kp1.dev"
+ ],
+ "cases": [
+  {
+   "input": "7KQ2-M9XD-F4TAH",
+   "code": "7KQ2-M9XD-F4TAH",
+   "room": null,
+   "relay": null
+  },
+  {
+   "input": "7kq2 m9xd f4tah",
+   "code": "7KQ2-M9XD-F4TAH",
+   "room": null,
+   "relay": null
+  },
+  {
+   "input": "  7KQ2-M9XD-F4TAH  ",
+   "code": "7KQ2-M9XD-F4TAH",
+   "room": null,
+   "relay": null
+  },
+  {
+   "input": "7KR2-M9XD-F4TAH",
+   "error": "That key has a typo - check it against the one you were given."
+  },
+  {
+   "input": "ABCD",
+   "error": "A band key has 13 characters; this has 4."
+  },
+  {
+   "input": "",
+   "error": "A band key has 13 characters; this has 0."
+  },
+  {
+   "input": "https://wormhole.kp1.dev/app/?room=piotr-show#key=7KQ2-M9XD-F4TAH",
+   "code": "7KQ2-M9XD-F4TAH",
+   "room": "piotr-show",
+   "relay": "wss://wormhole-relay.kp1-wormhole.workers.dev"
+  },
+  {
+   "input": "https://wormhole.kp1.dev/app/?room=piotr-show",
+   "code": null,
+   "room": "piotr-show",
+   "relay": "wss://wormhole-relay.kp1-wormhole.workers.dev"
+  },
+  {
+   "input": "https://kernel-panic1.github.io/Wormhole/app/?room=old-pages#key=7KQ2-M9XD-F4TAH",
+   "code": "7KQ2-M9XD-F4TAH",
+   "room": "old-pages",
+   "relay": "wss://wormhole-relay.kp1-wormhole.workers.dev"
+  },
+  {
+   "input": "HTTPS://Wormhole.KP1.dev/app/?room=Case_Show#key=7kq2-m9xd-f4tah",
+   "code": "7KQ2-M9XD-F4TAH",
+   "room": "Case_Show",
+   "relay": "wss://wormhole-relay.kp1-wormhole.workers.dev"
+  },
+  {
+   "input": "https://wormhole.kp1.dev/app/?room=s1&relay=https://my-relay.example.workers.dev/#key=7KQ2-M9XD-F4TAH",
+   "code": "7KQ2-M9XD-F4TAH",
+   "room": "s1",
+   "relay": "wss://my-relay.example.workers.dev"
+  },
+  {
+   "input": "https://wormhole.kp1.dev/app/?room=s1&relay=https%3A%2F%2Fmy-relay.example.workers.dev%2Frelay",
+   "code": null,
+   "room": "s1",
+   "relay": "wss://my-relay.example.workers.dev"
+  },
+  {
+   "input": "https://wormhole.kp1.dev/app/?room=s1&relay=ws://localhost:8787#key=7KQ2-M9XD-F4TAH",
+   "code": "7KQ2-M9XD-F4TAH",
+   "room": "s1",
+   "relay": "ws://localhost:8787"
+  },
+  {
+   "input": "https://wormhole.kp1.dev/app/?room=s1&relay=ws://192.168.1.5:8787#key=7KQ2-M9XD-F4TAH",
+   "error": "the relay \"ws://192.168.1.5:8787\": ws:// only to this machine; a deployed relay is https://"
+  },
+  {
+   "input": "https://wormhole.kp1.dev/app/?mode=concert&room=s1&token=conductor-secret#key=7KQ2-M9XD-F4TAH",
+   "code": "7KQ2-M9XD-F4TAH",
+   "room": "s1",
+   "relay": "wss://wormhole-relay.kp1-wormhole.workers.dev"
+  },
+  {
+   "input": "https://192.168.1.20:8760/app/?room=lan-show#key=7KQ2-M9XD-F4TAH",
+   "code": "7KQ2-M9XD-F4TAH",
+   "room": "lan-show",
+   "relay": "wss://192.168.1.20:8760"
+  },
+  {
+   "input": "https://studio.example:443/app/?room=x#key=7KQ2-M9XD-F4TAH",
+   "code": "7KQ2-M9XD-F4TAH",
+   "room": "x",
+   "relay": "wss://studio.example"
+  },
+  {
+   "input": "https://studio.example:8443/app/?room=x#key=7KQ2-M9XD-F4TAH",
+   "code": "7KQ2-M9XD-F4TAH",
+   "room": "x",
+   "relay": "wss://studio.example:8443"
+  },
+  {
+   "input": "http://localhost:8790/world?room=mock-show#key=7KQ2-M9XD-F4TAH",
+   "code": "7KQ2-M9XD-F4TAH",
+   "room": "mock-show",
+   "relay": "ws://localhost:8790"
+  },
+  {
+   "input": "http://127.0.0.1:8790/world?room=mock-show#x=1&key=7KQ2-M9XD-F4TAH",
+   "code": "7KQ2-M9XD-F4TAH",
+   "room": "mock-show",
+   "relay": "ws://127.0.0.1:8790"
+  },
+  {
+   "input": "https://wormhole.kp1.dev/app/#key=7KQ2-M9XD-F4TAH",
+   "code": "7KQ2-M9XD-F4TAH",
+   "room": null,
+   "relay": "wss://wormhole-relay.kp1-wormhole.workers.dev"
+  },
+  {
+   "input": "https://wormhole.kp1.dev/app/?room=bad%20room#key=7KQ2-M9XD-F4TAH",
+   "error": "The show's name in that link is not one the relay takes."
+  },
+  {
+   "input": "https://wormhole.kp1.dev/app/?room=#key=7KQ2-M9XD-F4TAH",
+   "error": "The show's name in that link is not one the relay takes."
+  },
+  {
+   "input": "https://wormhole.kp1.dev/app/?room=x#key=7KR2-M9XD-F4TAH",
+   "error": "That key has a typo - check it against the one you were given."
+  },
+  {
+   "input": "https://wormhole.kp1.dev/app/",
+   "error": "That link has no band key and no show in it."
+  },
+  {
+   "input": "ftp://wormhole.kp1.dev/app/?room=x",
+   "error": "A show's link starts with https://."
+  },
+  {
+   "input": "https://wormhole.kp1.dev/app/?room=a+b",
+   "error": "The show's name in that link is not one the relay takes."
+  },
+  {
+   "input": "https://wormhole.kp1.dev/app/?room=rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
+   "code": null,
+   "room": "rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
+   "relay": "wss://wormhole-relay.kp1-wormhole.workers.dev"
+  },
+  {
+   "input": "https://wormhole.kp1.dev/app/?room=rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
+   "error": "The show's name in that link is not one the relay takes."
+  },
+  {
+   "input": "https://dreamwalkers.kp1.dev/app/?room=tour-show#key=7KQ2-M9XD-F4TAH",
+   "code": "7KQ2-M9XD-F4TAH",
+   "room": "tour-show",
+   "relay": "wss://wormhole-relay.kp1-wormhole.workers.dev"
+  }
+ ],
+ "relays": [
+  {
+   "input": "",
+   "relay": ""
+  },
+  {
+   "input": "https://wormhole-relay.kp1-wormhole.workers.dev",
+   "relay": "wss://wormhole-relay.kp1-wormhole.workers.dev"
+  },
+  {
+   "input": "wss://r.example/",
+   "relay": "wss://r.example"
+  },
+  {
+   "input": "https://r.example/relay",
+   "relay": "wss://r.example"
+  },
+  {
+   "input": "https://r.example/x/relay/",
+   "relay": "wss://r.example/x"
+  },
+  {
+   "input": "http://localhost:8787",
+   "relay": "ws://localhost:8787"
+  },
+  {
+   "input": "ws://127.0.0.1:8787/",
+   "relay": "ws://127.0.0.1:8787"
+  },
+  {
+   "input": "ws://[::1]:9/",
+   "relay": "ws://[::1]:9"
+  },
+  {
+   "input": "ws://10.0.0.1:8787",
+   "error": "the relay \"ws://10.0.0.1:8787\": ws:// only to this machine; a deployed relay is https://"
+  },
+  {
+   "input": "ftp://r.example",
+   "error": "the relay \"ftp://r.example\" is not http(s) or ws(s)"
+  },
+  {
+   "input": "https://r.example:443/",
+   "relay": "wss://r.example"
+  },
+  {
+   "input": "wss://r.example:80",
+   "relay": "wss://r.example:80"
+  }
+ ]
+}

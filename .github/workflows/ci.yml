@@ -1,0 +1,32 @@
+# Builds Wormhole Jam's plain C++ (common/lib, jam/lib: no JUCE) on Linux and
+# runs its tests against the checked-in fixtures, on every push and pull
+# request. This repository is public, so GitHub's hosted runners cost nothing
+# here; about 3 minutes a run. Kept in Wormhole's plugin/mirror/ and copied by
+# its sync: change it there.
+
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure
+        run: cmake -S . -B build -DJAM_PLUGIN=OFF
+      - name: Build
+        run: cmake --build build --parallel
+      - name: Test
+        run: ctest --test-dir build --output-on-failure
