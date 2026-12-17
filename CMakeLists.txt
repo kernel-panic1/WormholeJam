@@ -366,7 +366,12 @@ if(JAM_BUILD_JAM)
     jam/source/JamEditor.cpp jam/source/JamEditor.h
     ${COMMON_JUCE_SOURCES})
   target_include_directories(WormholeJam PRIVATE common/juce)
-  target_compile_definitions(WormholeJam PUBLIC ${JAM_JUCE_DEFINITIONS} "JAM_SOURCE_URL=\"${JAM_SOURCE_URL}\"")
+  # ASIO for the standalone's sound card: JUCE's bundled headers of Steinberg's
+  # ASIO SDK, under its GPLv3, which Jam's AGPLv3 takes (*Jam's standalone with
+  # ASIO* in plugin-split.md). A VST3 never opens a device, so only the
+  # standalone lists it. Show stays without it: it lives in Live.
+  target_compile_definitions(WormholeJam PUBLIC ${JAM_JUCE_DEFINITIONS} JUCE_ASIO=1
+    "JAM_SOURCE_URL=\"${JAM_SOURCE_URL}\"")
   target_link_libraries(WormholeJam
     PRIVATE
       jam_lib
